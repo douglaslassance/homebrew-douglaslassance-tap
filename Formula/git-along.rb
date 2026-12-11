@@ -5,8 +5,8 @@ class GitAlong < Formula
   # brew readall uses on every platform context (satisfying its
   # "formula requires a URL" check). depends_on :macos prevents actual
   # installation on Linux. on_macos > on_intel overrides for Intel macOS.
-  url "https://github.com/douglaslassance/git-along/releases/download/1.0.0/git-along-1.0.0-aarch64-apple-darwin.tar.gz"
-  sha256 "8d0bba2f1523845a791aa34be6131a2e3cedb10ed82f4c567b54e0afc32b8634"
+  url "https://github.com/douglaslassance/git-along/releases/download/1.1.0/git-along-1.1.0-aarch64-apple-darwin.tar.gz"
+  sha256 "4aeb78c01192cee115cb39108da682b24eb8a897c30efdb1a091778165caec46"
   license "MIT"
   # Restarted at 1.0.0 when Gitalong became Git Along, so gitalong 1.1.0 still upgrades.
   version_scheme 1
@@ -21,16 +21,18 @@ class GitAlong < Formula
 
   on_macos do
     on_intel do
-      url "https://github.com/douglaslassance/git-along/releases/download/1.0.0/git-along-1.0.0-x86_64-apple-darwin.tar.gz"
-      sha256 "47f008aadb76171aaf1d530c85a5e6a6ddb88570212b8d5724b0c57a009de81b"
+      url "https://github.com/douglaslassance/git-along/releases/download/1.1.0/git-along-1.1.0-x86_64-apple-darwin.tar.gz"
+      sha256 "9fb526e35d481b36447935228ed876e069870ca037c07240a1e9789021a855b2"
     end
   end
 
   def install
     bin.install "git-along"
+    man1.install Dir["man/*.1"]
   end
 
   test do
     assert_match "git-along version", shell_output("#{bin}/git-along version")
+    assert_path_exists man1/"git-along.1"
   end
 end
