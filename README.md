@@ -1,4 +1,4 @@
-# homebrew-douglaslassance-tap
+# Douglas Lassance Tap
 
 ## How do I install these formulae?
 
